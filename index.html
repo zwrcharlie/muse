@@ -79,6 +79,9 @@
 @media(max-width:1390px){.tools .ask span{display:none}.tools{gap:9px}}
 @media(max-width:600px){.tools{gap:4px}.tools .fullLink{font-size:12px;padding:0 8px}.search input{width:21vw}.tools .ask{display:none}}
 @media(max-width:370px){.search input{width:16vw}.search i{display:none}.tools .fullLink{padding:0 6px}}
+.playOptions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.playOptions .btn{font-size:14px;padding:9px 13px;min-height:40px}.playOptions a.btn{color:var(--accent);font-weight:600}.pad p.playTip{color:var(--muted);line-height:1.6;font-size:14px;margin:10px 0 18px}
+@media(max-width:540px){.playOptions{gap:6px}.playOptions .btn{padding:8px 10px;flex:1}.pad .media#player{margin-inline:-12px}.pad h2{font-size:20px}}
+@media(max-width:370px){.playOptions .btn{font-size:13px;padding:7px 5px}}
 </style></head>
 <body><noscript><p style="padding:32px">Muse 需要启用 JavaScript。请在浏览器中启用后刷新。</p></noscript><div class="mast"><header class="wrap"><button class="brand" onclick="go('今日')"><span class="mark"></span>Muse</button>
 <nav id="nav"></nav><div class="spacer"></div><div class="tools"><label class="search"><i data-i="search"></i><input id="query" type="search" placeholder="搜标题、作者或关键词" aria-label="搜索"></label><button aria-label="查找内容" class="ask" onclick="chat()"><i data-i="star"></i><span>查找内容</span></button><button class="fullLink" onclick="openFull()">完整版</button><button aria-label="设置" onclick="settings()" title="偏好与同步"><i data-i="settings"></i></button></div></header></div>
@@ -189,7 +192,7 @@ function queueFrom(id){
  const i=eligible.findIndex(x=>x.id===id);
  return [id,...eligible.slice(i+1).filter(x=>x.id!==id&&!videoDone(rec(x.id))).map(x=>x.id)]
 }
-function launchClip(id,keep=false){
+function launchClip(id,keep=false,offset=null){
  if(!by[id])return;
  if(active){memoSave();const old=$('av');if(old){old.pause();mediaProgress(old)}}
  const previous=playOrder;
@@ -198,7 +201,7 @@ function launchClip(id,keep=false){
  showNext();
  const el=$('av');
  if(el)el.play().catch(()=>{if(active===id)notice('请点播放器中的播放键')});
- else if($('player'))playMedia();
+ else if($('player'))playMedia(false,offset);
 }
 function nextClip(){
  return playOrder.slice(playOrder.indexOf(active)+1).find(id=>by[id]&&!rec(id).hidden&&!videoDone(rec(id))&&!pref('mute:'+by[id].src))
@@ -329,7 +332,7 @@ function resumable(){
 function resumeRow(){
  const x=resumable()[0];if(!x)return '';
  const a=rec(x.id),kind=x.media||x.bv||x.yt?'继续播放':'继续阅读';
- return `<button class="resume" onclick="reader('${x.id}')">${ic(a.sec?'play':'book')}<b>${kind}</b><span>${esc(x.title)}</span><em>${a.sec?format(+a.sec):Math.round(a.pct)+'%'}</em></button>`;
+ return `<button class="resume" onclick="playItem('${x.id}')">${ic(a.sec?'play':'book')}<b>${kind}</b><span>${esc(x.title)}</span><em>${a.sec?format(+a.sec):Math.round(a.pct)+'%'}</em></button>`;
 }
 function daily(list){
  let sorted=rank(list),ct={},out=[],quota=Object.fromEntries(topics.map(k=>[k,Number(pref(k)??weights[k])])), guided=sorted.filter(x=>quota[x.cat]>0&&upcoming(x));
@@ -385,8 +388,8 @@ function render(){
  $('foot').innerHTML=`Muse &nbsp; / &nbsp; <span id="syncStatus">${esc(syncmsg)}</span> &nbsp; · &nbsp; ${hosted&&extras.some(x=>x.fresh)?'订阅与精选':'本地精选'} &nbsp; · &nbsp; ${btn('偏好与来源','settings()','','small')}`;
 }
 $('query').oninput=e=>{q=e.target.value.trim().toLowerCase();render();window.scrollTo(0,0)};
-$('cards').onclick=e=>{let id=e.target.closest('article')?.dataset.id;if(!id)return;if(e.target.closest('[data-save]'))return save(id);if(e.target.closest('[data-more]'))return menu(id);reader(id)};
-$('cards').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('article'))reader(e.target.dataset.id)};
+$('cards').onclick=e=>{let id=e.target.closest('article')?.dataset.id;if(!id)return;if(e.target.closest('[data-save]'))return save(id);if(e.target.closest('[data-more]'))return menu(id);playItem(id)};
+$('cards').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('article'))playItem(e.target.dataset.id)};
 function save(id){update(id,{saved:!liked(id)});notice(liked(id)?'已加入收藏':'已取消收藏');render();if($('insideSave'))$('insideSave').classList.toggle('on',liked(id))}
 function action(id,k,v){update(id,{[k]:v,...(k==='later'?{queuedAt:v?Date.now():0}:{})});$('overlay').close();if(k==='hidden')$('modal').close();render();notice('已更新')}
 function menu(id){
@@ -438,12 +441,12 @@ function reader(id){
  let extra=x.at?`<p class="lecture">${esc(x.at.slice(0,10))}　${esc(x.at.slice(11,16))}　${esc(x.where)}　${upcoming(x)?'':'已开始或结束'}</p>`:'';
  if(x.archiveOnly)extra+='<p class="dim">历史视频，暂未找到对应 B 站版本。收藏和观看记录已保留。</p>';
  if(!x.media&&!x.archiveOnly&&(x.bv||x.yt))extra+=`<div class="media" id="player">${cover({...x,id:'a'+id.slice(1)})}<button class="back" aria-label="在页面播放" onclick="playMedia()">${ic('play')}</button></div>
- <p class="dim">使用原站播放器。若网络或平台限制播放，可打开原站。${x.bv?'请先在下方填入分:秒，再记时间点。':''}</p><div class="flex" style="gap:8px"><input class="field" id="minutes" aria-label="播放时间" style="width:96px" value="${format(a.sec||0)}" placeholder="分:秒">${btn('记下时间','bookmarkTime()')}${btn('从此处播放','playMedia()')}</div>`;
+ ${playbackBar(x)}<p class="dim">${x.bv?'请先在下方填入分:秒，再记时间点。':''}</p><div class="flex" style="gap:8px;flex-wrap:wrap"><input class="field" id="minutes" aria-label="播放时间" style="width:96px" value="${format(a.sec||0)}" placeholder="分:秒">${btn('记下时间','bookmarkTime()')}${btn('从此处播放','playMedia()')}</div>`;
  if(x.media)extra+=x.kind==='播客'?`<audio id="av" controls preload="none" src="${safeMedia(x.media)}"></audio>`:`<div class="media"><video id="av" controls playsinline preload="metadata" src="${safeMedia(x.media)}"></video></div>`;
  if(x.cat==='电影')extra+=`<div class="media">${cover({...x,id:'b'+id.slice(1)})}</div>`;
  if(x.kind==='视频'&&!x.archiveOnly&&media)extra+=watchControls(x);
  const enbuttons=x.en&&x.body?`<select aria-label="双语模式" onchange="switchlang(this.value)"><option value="both">中英对照</option><option value="zh">中文</option><option value="en">English</option></select>`:'';
- let ctas=(x.url&&x.cat!=='电影'?link(x.url,x.kind==='视频'?(x.bv?'打开 B 站':'打开原站'):x.kind==='讲座'?'主办方通知':x.kind==='播客'?'原站收听':'查看原文'):'')+btn(a.later?'已加入稍后看':x.cat==='电影'?'想看':'稍后看','later(this)','',a.later?'primary':'btn');
+ let ctas=(x.url&&x.cat!=='电影'&&!(!x.media&&!x.archiveOnly&&(x.bv||x.yt))?link(x.url,x.kind==='视频'?(x.bv?'打开 B 站':'打开原站'):x.kind==='讲座'?'主办方通知':x.kind==='播客'?'原站收听':'查看原文'):'')+btn(a.later?'已加入稍后看':x.cat==='电影'?'想看':'稍后看','later(this)','',a.later?'primary':'btn');
  if(x.cached&&/^\/media\/[0-9a-f]{15}$/.test(x.media))ctas+='<a class="btn" download="'+esc(x.title.slice(0,70))+(x.ext==='.webm'?'.webm':'.mp4')+'" href="'+x.media+'">保存到此设备</a>';
  if(x.pdf&&x.private&&/^\/media\/[a-f0-9]{15}$/.test(x.pdf))ctas+='<a class="btn" target="_blank" rel="noopener" href="'+x.pdf+'">打开 PDF</a>';
  if(x.at&&upcoming(x))ctas+=btn('存入日历','cal()','calendar');
@@ -488,11 +491,53 @@ function lectureSources(){
 function later(el){const v=!rec(active).later;update(active,{later:v,queuedAt:v?Date.now():0});el.className=v?'primary':'btn';el.textContent=v?'已加入稍后看':'稍后看';notice(v?'已加入稍后看':'已移出稍后看')}
 function format(n){return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')}
 function bookmarkTime(){let t=$('minutes').value.trim();if(!/^\d{1,5}:[0-5]\d$/.test(t)){notice('请填写 分:秒，例如 12:30');return false}const [m,s]=t.split(':');update(active,{sec:Number(m)*60+Number(s),done:false,pct:0,progressAt:Date.now()});if($('doneVideo'))$('doneVideo').textContent='标记看完';notice('已记下 '+t);return true}
-function playMedia(){
- const x=by[active];if(!x)return;let t=$('minutes').value.trim();if(/^\d{1,5}:[0-5]\d$/.test(t)){let [m,s]=t.split(':');update(active,{sec:+m*60+Number(s),done:false,pct:0,progressAt:Date.now()})}
- const sec=Number(rec(active).sec)||0;
- const url=x.bv?'https://player.bilibili.com/player.html?bvid='+encodeURIComponent(x.bv)+'&p=1&autoplay=1&danmaku=0&t='+sec:'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(x.yt)+'?start='+sec+'&autoplay=1';
- $('player').innerHTML=`<iframe title="视频播放器" src="${esc(url)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`
+function parseWatch(fragment){
+ const match=/^#watch=(BV[A-Za-z0-9]{10})(?:&t=(\d{1,6}))?$/.exec(fragment);
+ if(!match)return null;
+ return {bv:match[1],sec:match[2]===undefined?null:Number(match[2])}
+}
+function openVideoLink(){
+ if(location.hash==='#videos'){go('视频');return}
+ const ref=parseWatch(location.hash);
+ if(!ref)return;
+ const x=base.find(v=>v.kind==='视频'&&v.bv===ref.bv&&!v.archiveOnly);
+ if(!x)return;
+ history.replaceState(null,'',location.pathname+location.search+'#videos');
+ go('视频');
+ launchClip(x.id,false,ref.sec);
+}
+function playItem(id){
+ const item=by[id];
+ if(item?.kind==='视频'&&item.bv&&!item.media&&!item.archiveOnly)launchClip(id);
+ else reader(id)
+}
+function playerUrls(x,at,auto=true){
+ const sec=Math.max(0,Math.min(999999,Math.floor(Number(at)||0)));
+ const b=encodeURIComponent(x.bv),y=encodeURIComponent(x.yt);
+ const embed=x.bv?'https://player.bilibili.com/player.html?bvid='+b+'&p=1&autoplay='+(auto?1:0)+'&danmaku=0&t='+sec:'https://www.youtube-nocookie.com/embed/'+y+'?start='+sec+'&autoplay='+(auto?1:0);
+ return {embed,source:x.bv?'https://www.bilibili.com/video/'+b+'/?t='+sec:'https://www.youtube.com/watch?v='+y+'&t='+sec}
+}
+function playbackBar(x){
+ const u=playerUrls(x,rec(x.id).sec);
+ return `<div class="playOptions">
+ <button class="btn" onclick="playMedia(false)">重新加载</button>
+ <a class="btn" id="soloPlayer" target="_blank" rel="noopener noreferrer" href="${esc(u.embed)}">独立播放器</a>
+ <a class="btn" id="originPlayer" target="_blank" rel="noopener noreferrer" href="${esc(u.source)}">${x.bv?'打开 B 站':'打开原站'}</a>
+ </div><p class="playTip">未自动播放时，点画面中的播放键。黑屏可切换至独立播放器。</p>`
+}
+function playMedia(manual=true,override=null){
+ const x=by[active],el=$('player');if(!x||!el)return;
+ const field=$('minutes');
+ let sec=override??Number(rec(active).sec??0);
+ if(manual){
+  if(!/^\d{1,5}:[0-5]\d$/.test(field.value.trim())){notice('请填写分:秒，例如 12:30');return}
+  const [m,s]=field.value.trim().split(':');sec=+m*60+Number(s);
+  update(active,{sec,done:false,pct:0,progressAt:Date.now()})
+ }
+ field.value=format(sec);
+ const u=playerUrls(x,sec);
+ $('soloPlayer').href=u.embed;$('originPlayer').href=u.source;
+ el.innerHTML=`<iframe title="视频播放器" src="${esc(u.embed)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
 }
 function download(name,text,type='application/json'){
  const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)
@@ -547,7 +592,7 @@ function localResults(t){
  const term=t.trim().toLowerCase();let hits=term==='我的收藏'?all.filter(x=>liked(x.id)):term==='最近看过'?all.filter(x=>rec(x.id).view).sort((a,b)=>rec(b.id).view-rec(a.id).view):all.filter(x=>[x.title,x.src,x.cat,x.body,x.note,rec(x.id).memo].join(' ').toLowerCase().includes(term));
  $('msgs').innerHTML=hits.slice(0,12).map(x=>btn(x.title,`jump('${x.id}')`,'book','row')).join('')||'<p>试试更短的关键词。</p>';
 }
-function jump(id){$('overlay').close();if($('modal').open){checkpoint();active=null}reader(id)}
+function jump(id){$('overlay').close();if($('modal').open){checkpoint();active=null}playItem(id)}
 function checkpoint(){
  if(active){memoSave();if($('av'))mediaProgress($('av'));else progressStamp()}
 }
@@ -624,5 +669,8 @@ function handleAccessLink(){
 if(typeof location!=='undefined'&&typeof window!=='undefined'&&window.addEventListener){
  window.addEventListener('hashchange',handleAccessLink);
  handleAccessLink()
+}
+if(typeof location!=='undefined'&&typeof window!=='undefined'&&window.addEventListener){
+ window.addEventListener('hashchange',openVideoLink);openVideoLink()
 }
 </script></body></html>

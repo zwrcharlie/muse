@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#f9f8f3">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: https:; frame-src https://player.bilibili.com https://www.youtube-nocookie.com; object-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: https:; frame-src https://player.bilibili.com https://www.youtube-nocookie.com; object-src 'none'; connect-src 'self' https://muse-signal-7763b5aa99.pages.dev; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="apple-touch-icon" href="./icon-192.png">
 <title>Muse · 随身阅览室</title><style>*{box-sizing:border-box} :root{--bg:#f8f8f4;--ink:#1d2926;--muted:#697470;--paper:#fff;--accent:#006658;--hot:#d55132;--line:#dedfd7;--soft:#e6efea;--cols:4;color-scheme:light}body.dark{--bg:#151c1b;--ink:#f2eee6;--muted:#a7b9b3;--paper:#222d2b;--line:#374440;--accent:#82d4ba;--soft:#263d37;--hot:#ff9279;color-scheme:dark}body{font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit;color:inherit}button,a{touch-action:manipulation;cursor:pointer;text-decoration:none;color:inherit}button{background:none;border:0;padding:0}button:hover,a:hover{color:var(--accent)}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}i{display:inline-flex;align-items:center;vertical-align:middle;font-style:normal}i svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}.wrap{width:min(92%,1640px);margin:auto}.mast{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}header,.brand,.tools,nav,.ask,.search,.flex,.tags,.topline,.lineup{display:flex;align-items:center}header{height:75px;gap:4vw}.brand{font:bold italic 37px Georgia,serif;letter-spacing:-2.1px;gap:9px}.mark{width:29px;height:29px;background:repeating-conic-gradient(var(--hot) 0 11deg,transparent 12deg 22.5deg);border-radius:100%;position:relative}.mark:after{position:absolute;inset:7px;border-radius:100%;background:var(--hot);content:""}nav{gap:clamp(18px,2.1vw,42px);height:100%}nav button{position:relative;white-space:nowrap;height:100%;color:var(--muted);font-weight:500}nav button.on{color:var(--ink);font-weight:700}nav .on:after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:3px;background:var(--accent)}.spacer{flex:1}.tools{gap:20px}.tools>button,.x{display:flex;align-items:center;justify-content:center;min-width:30px;height:38px}.ask{gap:6px;font-weight:600;color:var(--accent);white-space:nowrap}.search{gap:7px;background:var(--paper);border:1px solid var(--line);padding:7px 13px;border-radius:22px;color:var(--muted);font-size:13px}.search input{background:none;outline:none;border:0;width:clamp(118px,13vw,235px);padding:0}.search svg{width:17px}.search:focus-within{border-color:var(--accent)}#top{padding:34px 0 20px}.topline{justify-content:space-between;gap:16px;align-items:flex-end}.eyebrow{letter-spacing:2.2px;color:var(--accent);text-transform:uppercase;font:600 11px/1.5 "Segoe UI",sans-serif}h1,h2,p{margin:0}h1{font:700 32px/1.4 Georgia,"Source Han Serif SC",SimSun,serif;letter-spacing:.5px;margin-top:5px}.count{font:italic 18px Georgia;color:var(--muted);margin:0 0 0 10px}.date{font-size:13px;color:var(--muted);margin-left:16px;font-weight:400;letter-spacing:0}.lineup{gap:12px;flex-wrap:wrap}.btn,.chip,.primary,.small{display:inline-flex;gap:6px;align-items:center;justify-content:center;white-space:nowrap;border-radius:999px;padding:8px 15px;font-size:14px}.btn{border:1px solid var(--line);background:var(--paper)}.primary,.primary:hover,.chip.on{background:var(--ink);color:var(--bg)}.primary:hover{opacity:.88}.btn svg,.chip svg{width:16px;height:16px}.tags{gap:8px;overflow:auto;scrollbar-width:none;padding:2px 0 22px}.chip{border:1px solid var(--line);background:transparent;color:var(--muted);padding:7px 16px}.chip:hover{border-color:var(--accent)}.chip.on{border-color:var(--ink)}.tags::-webkit-scrollbar{display:none}#cards{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:31px 22px}article{min-width:0;position:relative;cursor:pointer}article:focus-visible{outline:2px solid var(--accent);outline-offset:6px}article:hover .cover>svg{transform:scale(1.045)}article:hover h3{color:var(--accent)}.cover{aspect-ratio:1.79;position:relative;border-radius:13px;overflow:hidden;background:#d5d6cf;isolation:isolate}.cover>svg{width:100%;height:100%;display:block;transition:transform .45s ease}.badge,.bookmark{position:absolute;display:flex;align-items:center;justify-content:center;gap:5px;backdrop-filter:blur(6px);border:1px solid #ffffff26;background:#081915a6;color:#fff}.badge{left:11px;bottom:11px;border-radius:6px;padding:3px 8px;font-weight:500;font-size:11.5px;letter-spacing:.4px}.badge svg{height:13px;width:13px}.bookmark{right:11px;top:11px;width:34px;height:34px;background:#12191766;border-radius:50%}.bookmark svg{width:17px;height:17px}.bookmark.on,.bookmark:hover{color:#173c32;background:#f9f7ec}.on i[data-i="save"] svg,.bookmark.on svg{fill:currentColor}.progress{position:absolute;left:0;bottom:0;height:4px;background:#fa9c55}.meta{display:flex;align-items:center;gap:8px;margin:12px 0 4px;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden}.meta b{color:var(--accent);font-weight:600}.meta small{border-radius:50%;width:3px;height:3px;background:var(--muted)}.meta span{overflow:hidden;text-overflow:ellipsis;flex:1}.meta button{height:25px;min-width:28px;line-height:1}.meta svg{width:17px}h3{font-size:17px;line-height:1.52;margin:0;font-weight:650;letter-spacing:.1px;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.lecture{font-size:13px;color:var(--hot);margin-top:7px}#foot{padding:36px 0 60px;color:var(--muted);font-size:13px;text-align:center}.blank{grid-column:1/-1;text-align:center;padding:64px 0;color:var(--muted)}.blank h2{color:var(--ink);margin-bottom:8px}dialog{border:0;border-radius:18px;background:var(--paper);color:var(--ink);max-height:90dvh;width:min(92vw,800px);padding:0;box-shadow:0 28px 100px #05161140;overscroll-behavior:contain}dialog::backdrop{background:#101c1a78;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}dialog.narrow{width:min(94vw,530px)}.dhead{position:sticky;top:0;background:var(--paper);padding:10px 23px 10px 28px;display:flex;align-items:center;gap:10px;z-index:2;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}.dhead button{min-width:34px;height:36px}.pad{padding:24px 33px 33px}.pad h2{font-size:24px;line-height:1.45;overflow-wrap:anywhere;margin-bottom:10px}.pad p{line-height:1.8;margin:12px 0}.dim,small{color:var(--muted)}.dim{font-size:13px;line-height:1.75}.pad .lineup{gap:9px;margin-top:18px}.note{padding:14px 18px;border-radius:10px;background:var(--soft);margin:18px 0;color:var(--ink);line-height:1.8}.reading{font-family:Georgia,"Source Han Serif SC","Songti SC",SimSun,serif;white-space:pre-line;font-size:var(--fs,19px);line-height:1.95;overflow-wrap:anywhere}.reading p{line-height:inherit;margin:1.2em 0}.reading .en{color:var(--muted);font-size:1.06em}.field,textarea,select{padding:10px 13px;background:var(--bg);border:1px solid var(--line);width:100%;border-radius:9px}select{width:auto;max-width:100%}textarea{resize:vertical;min-height:87px;display:block}.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);text-align:left;width:100%}.row span{flex:1;overflow-wrap:anywhere}.row input{max-width:37%}.row label{font-size:13px}.row b{flex-shrink:0}.pad h4{margin:23px 0 6px;font-size:16px}.sep{border:0;border-top:1px solid var(--line);margin:24px 0}.media{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden;border-radius:9px;margin-top:18px}.media iframe,.media video,.media>svg,.media>.back{position:absolute;width:100%;height:100%;inset:0;border:0}.back{display:grid;place-items:center;background:#0003;color:white}.back:hover{background:#0005;color:white}.back i{border-radius:100%;background:#fff;color:#142925;padding:20px}.back svg{width:26px;height:26px;fill:currentColor}.sheet{margin-top:20px}.sheet button{font-weight:600}.messages{white-space:pre-line;word-break:break-word;max-height:46dvh;overflow:auto}.messages p{background:var(--bg);padding:12px 15px;border-radius:10px}.messages .mine{background:var(--soft);margin-left:23px}#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:40;background:#152b25;color:#fff;text-align:center;max-width:89%;border-radius:15px;padding:12px 20px;box-shadow:0 6px 28px #0002;display:none}#toast:popover-open{display:block}#toast[popover]{margin:0;inset:auto auto 28px 50%;border:0}#toast.visible{display:block}audio{width:100%;margin:18px 0}.subnote{color:var(--muted);font-size:14px;margin:0 0 18px}summary{cursor:pointer;padding:12px 0;font-weight:600}.pad a:not(.btn){color:var(--accent);text-decoration:underline;text-underline-offset:3px}input[type=range],input[type=checkbox]{accent-color:var(--accent)}.tagnum{font-size:12px;font-weight:600;padding:4px 8px;background:var(--soft);border-radius:6px;color:var(--accent)}
 @media(min-width:1640px){:root{--cols:5}}@media(max-width:1180px){:root{--cols:3}header{gap:25px}.tools{gap:13px}nav{gap:20px}.search input{width:125px}}@media(max-width:950px){header{flex-wrap:wrap;height:auto;gap:0;padding:12px 0 0}.brand{font-size:31px}.mark{width:25px;height:25px}nav{order:3;width:100%;height:47px;gap:30px;overflow:auto;scrollbar-width:none}.search input{width:25vw}#top{padding:23px 0 16px}#cards{gap:24px 16px}h3{font-size:16px}}@media(max-width:720px){:root{--cols:2}.wrap{width:92%}.date{display:none}.ask span{display:none}.tools{gap:8px}.search input{width:26vw;min-width:52px}.search{font-size:12px;padding:7px 10px}nav{gap:0;justify-content:space-between;font-size:14px}nav button{margin-right:14px}nav button:last-child{margin:0}.eyebrow{letter-spacing:1.3px;font-size:10px}h1{font-size:25px}.lineup{gap:6px}.topline>.lineup .btn{font-size:12px;padding:7px 10px}.chip{font-size:13px;padding:6px 13px}#cards{gap:21px 12px}.cover{border-radius:9px;aspect-ratio:1.52}.badge{bottom:6px;left:6px;font-size:10px;padding:2px 5px}.bookmark{width:29px;height:29px;top:6px;right:6px}.bookmark svg{width:15px}.meta{font-size:11px;gap:4px;margin:6px 0 1px}.meta button{min-width:20px}h3{font-size:14px}.pad{padding:18px}.pad h2{font-size:21px}.dhead{padding:8px 12px}.tags{padding-bottom:15px}.btn,.primary{padding:8px 12px;font-size:13px}dialog{width:97vw;max-width:97vw;max-height:94dvh}.count{font-size:14px;margin-left:6px}.lecture{font-size:12px}.tools .ask{min-width:25px}.search i{display:none}.row{font-size:14px}.topline{gap:4px}.hideM{display:none}}@media(max-width:385px){nav{font-size:13px}.brand{font-size:27px;gap:6px}.tools{gap:6px}.wrap{width:94%}.count{display:none}.topline h1{font-size:22px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -93,6 +93,12 @@
 #player.theater .leaveVideo,#player:fullscreen .leaveVideo{display:block}
 @media(max-width:540px){.playOptions{gap:6px}.playOptions .btn{padding:8px 10px;flex:1}.pad .media#player{margin-inline:-12px}.pad h2{font-size:20px}}
 @media(max-width:370px){.playOptions .btn{font-size:13px;padding:7px 5px}}
+
+.musePair{background:var(--bg);padding:14px 16px;margin:16px 0;border-radius:16px}
+.musePair input{flex:1;min-width:150px;font-size:16px}
+.directBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;font-size:14px}
+.directBar span{flex:1;min-width:95px;line-height:1.45}
+.directBar button{min-height:43px}
 </style></head>
 <body><noscript><p style="padding:32px">Muse 需要启用 JavaScript。请在浏览器中启用后刷新。</p></noscript><div class="mast"><header class="wrap"><button class="brand" onclick="go('今日')"><span class="mark"></span>Muse</button>
 <nav id="nav"></nav><div class="spacer"></div><div class="tools"><label class="search"><i data-i="search"></i><input id="query" type="search" placeholder="搜标题、作者或关键词" aria-label="搜索"></label><button aria-label="查找内容" class="ask" onclick="chat()"><i data-i="star"></i><span>查找内容</span></button><button class="fullLink" onclick="openFull()">完整版</button><button aria-label="设置" onclick="settings()" title="偏好与同步"><i data-i="settings"></i></button></div></header></div>
@@ -158,6 +164,7 @@ function cueList(a){
 function videoStatus(x){
  const a=rec(x.id);
  if(x.cached)return '已缓存';
+ if(device&&availability[x.bv])return availability[x.bv]+'p 直连';
  if(x.media)return '本地文件';
  if(x.bv&&!x.noCache&&a.wantCache)return a.cacheError?'需重试':'待缓存';
  return x.bv?'B 站':'原站'
@@ -208,6 +215,7 @@ function launchClip(id,keep=false,offset=null){
  if(active){memoSave();const old=$('av');if(old){old.pause();mediaProgress(old)}}
  const previous=playOrder;
  reader(id);
+ if(device&&by[id].bv&&!by[id].media&&!$('av')&&(availability[by[id].bv]||!senderOnline))startStream(id);
  if(keep)playOrder=previous;
  showNext();
  const el=$('av');
@@ -307,7 +315,7 @@ const safe=s=>/^https?:\/\//i.test(s||'')?esc(s):'#',link=(url,t)=>`<a class="bt
 function notice(t){const el=$('toast');el.textContent=t;clearTimeout(alerts);if(el.showPopover){el.setAttribute('popover','manual');if(!el.matches(':popover-open'))el.showPopover()}else el.classList.add('visible');alerts=setTimeout(()=>{if(el.hidePopover&&el.matches(':popover-open'))el.hidePopover();el.classList.remove('visible')},2800)}
 function apply(){document.body.classList.toggle('dark',pref('dark')||false);document.documentElement.style.setProperty('--fs',(pref('fs')||19)+'px')}
 function update(id,data){
- state[id]={...rec(id),...data};if(!put('state',state))notice('本地存储空间不足，请导出记录');
+ state[id]={...rec(id),...data};markChanges(id,data);if(!put('state',state))notice('本地存储空间不足，请导出记录');
 }
 function nextBatch(rows){
  const batch={};let size=0,count=0;
@@ -382,7 +390,7 @@ function draw(el){let x=by[el.id.slice(5)];if(x&&!el.querySelector(':scope>svg')
 function render(){
  const list=candidates();order=list;let view=q?'搜索结果':labels[page],ix=tabs.indexOf(page);
  $('nav').innerHTML=tabs.map((t,i)=>btn(t,`go('${t}')`,'',t===page&&!q?'on':'')).join('');
- let buttons=page==='我的'?[...(authed?[btn('维护中心','openCare()','settings')]:[]),btn('导入','importer()','plus'),btn('偏好','settings()','settings')]:page==='讲座'?[btn('核对通知','lectureSources()','calendar')]:page==='视频'&&authed?[btn('刷新缓存','refreshWatch(this)','refresh')]:page==='电影'?[]:[btn('换一批','mix++;render()','refresh')];
+ let buttons=page==='我的'?[...(authed?[btn('维护中心','openCare()','settings')]:[]),btn('设备同步','pairPanel()','settings'),btn('导入','importer()','plus'),btn('偏好','settings()','settings')]:page==='讲座'?[btn('核对通知','lectureSources()','calendar')]:page==='视频'&&authed?[btn('刷新缓存','refreshWatch(this)','refresh')]:page==='电影'?[]:[btn('换一批','mix++;render()','refresh')];
  if(q)buttons=[btn('清除搜索',`go('${page}')`,'close')];
  $('top').innerHTML=`<div class="topline"><div><div class="eyebrow">${q?'SEARCH':eng[ix]} &nbsp; / &nbsp; ${day.slice(5).replace('-',' . ')}</div><h1>${view}<span class="count">${list.length}</span><span class="date">${day.slice(0,4)} 年 ${+day.slice(5,7)} 月 ${+day.slice(8)} 日 · 星期${'日一二三四五六'[d0.getUTCDay()]}</span></h1></div><div class="lineup">${buttons.join('')}</div></div>`;
  const filters=page==='视频'?videoTabs:page==='我的'?['收藏','继续','稍后看','最近看过','喜欢','书库','笔记','已隐藏']:page==='讲座'?['全部','往期']:page==='电影'?['全部','想看','已看']:['全部',...groups[page],'视频','播客'];
@@ -449,18 +457,20 @@ function switchlang(v){lang=v;$('read').innerHTML=bodytext(by[active])}
 function size(d){update('_',{fs:Math.max(15,Math.min(29,(pref('fs')||19)+d))});apply()}
 function reader(id){
  if(!by[id])return;
+ if(session&&session.id!==id)stopStream();
  if(localClip&&localClip.id!==id)releaseClip();
  const local=localClip?.id===id;
- active=dialogItem=id;openTs=Date.now();const x=local?{...by[id],media:localClip.url}:by[id],a=rec(id);lang='both';update(id,{view:openTs});
+ active=dialogItem=id;openTs=Date.now();const direct=session?.id===id&&!!session.url;const x=local?{...by[id],media:localClip.url}:direct?{...by[id],media:session.url}:by[id],a=rec(id);lang='both';update(id,{view:openTs});
  const media=x.bv||x.yt||x.media;
  let extra=x.at?`<p class="lecture">${esc(x.at.slice(0,10))}　${esc(x.at.slice(11,16))}　${esc(x.where)}　${upcoming(x)?'':'已开始或结束'}</p>`:'';
  if(x.archiveOnly)extra+='<p class="dim">历史视频，暂未找到对应 B 站版本。收藏和观看记录已保留。</p>';
  if(!x.media&&!x.archiveOnly&&(x.bv||x.yt))extra+=`<div class="media" id="player">${cover({...x,id:'a'+id.slice(1)})}<button class="back" aria-label="加载内嵌播放器" onclick="playMedia(false)">${ic('play')}</button></div>
- ${playbackBar(x)}<p class="dim">${x.bv?'请先在下方填入分:秒，再记时间点。':''}</p><div class="flex" style="gap:8px;flex-wrap:wrap"><input class="field" id="minutes" aria-label="播放时间" style="width:96px" value="${format(a.sec||0)}" placeholder="分:秒">${btn('记下时间','bookmarkTime()')}${btn('从此处播放','playMedia()')}</div>`;
+ ${directBar(x)}${playbackBar(x)}<p class="dim">${x.bv?'请先在下方填入分:秒，再记时间点。':''}</p><div class="flex" style="gap:8px;flex-wrap:wrap"><input class="field" id="minutes" aria-label="播放时间" style="width:96px" value="${format(a.sec||0)}" placeholder="分:秒">${btn('记下时间','bookmarkTime()')}${btn('从此处播放','playMedia()')}</div>`;
  if(x.media)extra+=x.kind==='播客'?`<audio id="av" controls preload="none" src="${safeMedia(x.media)}"></audio>`:`<div class="media"><video id="av" controls playsinline preload="metadata" src="${safeMedia(x.media)}"></video></div>`;
  if(x.cat==='电影')extra+=`<div class="media">${cover({...x,id:'b'+id.slice(1)})}</div>`;
  if(x.kind==='视频'&&!x.archiveOnly&&media){
-  if(local||!x.media)extra+=sourcePicker(x,local);
+  if(direct)extra+=directBar(x)+'<button class="btn" onclick="backToSources()">切换播放来源</button>';
+  else if(local||!x.media)extra+=sourcePicker(x,local);
   extra+=watchControls(x)
  }
  const enbuttons=x.en&&x.body?`<select aria-label="双语模式" onchange="switchlang(this.value)"><option value="both">中英对照</option><option value="zh">中文</option><option value="en">English</option></select>`:'';
@@ -499,7 +509,7 @@ function memoSave(){
  if(el.value!==(rec(active).memo||''))update(active,{memo:el.value});
  delete el.dataset.dirty;
 }
-$('modal').onclose=()=>{if(active){clearTimeout(progressTimer);memoSave();if($('av'))mediaProgress($('av'));active=null;currentVideo=null;render()}$('modal').replaceChildren();releaseClip()};
+$('modal').onclose=()=>{if(active){clearTimeout(progressTimer);memoSave();if($('av'))mediaProgress($('av'));active=null;currentVideo=null;render()}$('modal').replaceChildren();stopStream();releaseClip()};
 const safeMedia=url=>url.startsWith('/media/')||url.startsWith('blob:')?esc(url):safe(url);
 function finishMovie(){let id=active;update(id,{done:!rec(id).done,later:false});reader(id)}
 function lectureSources(){
@@ -519,7 +529,7 @@ function useLocalClip(input){
  if(!file||!id||input!==$('videoFile'))return;
  input.value='';
  if(!file.size||!/\.(mp4|m4v|webm)$/i.test(file.name))return notice('请选择 MP4、M4V 或 WebM 视频');
- const url=URL.createObjectURL(file);
+ stopStream();const url=URL.createObjectURL(file);
  memoSave();
  const old=$('av');
  if(old){old.pause();mediaProgress(old)}
@@ -577,7 +587,227 @@ function sourcePicker(x,local){
  '<input id="privateOrigin" class="field" type="text" inputmode="url" maxlength="50" autocomplete="off" placeholder="10.x.x.x:8843">'+
  '<label class="remember"><input type="checkbox" id="rememberOrigin" checked> 在此浏览器记住地址</label>'+
  '<div class="lineup"><button class="primary" type="button" onclick="visitPrivate()">前往私人 Muse</button><button class="btn" type="button" onclick="forgetPrivate()">清除地址</button></div></section>'+
- '<p class="dim">本机视频仅在当前窗口播放，进度留在此浏览器。关闭后需重新选择文件。</p>'
+ '<p class="dim">本机文件不会上传，关闭后需重新选择。</p>'
+}
+
+const museEndpoint='https://muse-signal-7763b5aa99.pages.dev';
+const publicIds=new Set(base.map(x=>x.id));
+const toHex=buf=>Array.from(new Uint8Array(buf),n=>n.toString(16).padStart(2,'0')).join('');
+let device=read('device-v1',''),changes=read('changes-v1',{}),incoming={},syncFlight=null,syncLater,session=null,rtcSerial=0,availability={},senderOnline=false;
+const sleepMs=n=>new Promise(resolve=>setTimeout(resolve,n));
+async function museAPI(route,body={},key=device){
+ if(!key)throw Error('请先配对设备');
+ const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),15000);
+ try{
+  const r=await fetch(museEndpoint+'/'+route,{method:'POST',redirect:'error',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify(body)});
+  if(r.status===401)throw Error(route==='pair'?'配对码无效或已过期':'授权已失效，请重新配对');
+  if(!r.ok)throw Error(r.status===409?'Charlie 暂时无法直连':'连接服务暂不可用');
+  return await r.json()
+ }finally{clearTimeout(timeout)}
+}
+function markChanges(id,data,initial=false){
+ if(!publicIds.has(id))return;
+ const a=rec(id),now=initial?1:Date.now(),entry={...(changes[id]||{})};
+ function record(name,value,at=now){
+  if(initial&&entry[name])return;
+  entry[name]={value,at:Math.max(at,(entry[name]?.at||0)+1)}
+ }
+ for(const name of ['saved','later'])if(typeof data[name]==='boolean')record(name,data[name]);
+ if(Number.isSafeInteger(data.view)&&data.view>0&&data.view<=Date.now()+60000)record('view',data.view,data.view);
+ if(['done','sec','pct'].some(k=>Object.hasOwn(data,k))){
+  const num=(value,cap)=>Number.isFinite(+value)?Math.min(cap,Math.max(0,Math.floor(+value))):0;
+  const at=Number.isSafeInteger(data.progressAt)&&data.progressAt>0&&data.progressAt<=Date.now()+60000?data.progressAt:now;
+  record('progress',{sec:num(a.sec,999999),pct:num(a.pct,100),done:!!a.done},at)
+ }
+ if(!Object.keys(entry).length)return;
+ changes[id]=entry;
+ if(!initial){put('changes-v1',changes);if(device){clearTimeout(syncLater);syncLater=setTimeout(()=>syncCloud(),500)}}
+}
+function applyRecords(rows){
+ for(const [id,fields] of Object.entries(rows)){
+  if(!publicIds.has(id))continue;
+  const a=state[id]={...rec(id)};
+  for(const [k,x] of Object.entries(fields)){
+   if(changes[id]?.[k])continue;
+   if(k==='progress')Object.assign(a,x.value,{progressAt:x.at});
+   else if(k==='later')Object.assign(a,{later:x.value,queuedAt:x.value?x.at:0});
+   else if(k==='saved'||k==='view')a[k]=x.value
+  }
+ }
+ put('state',state)
+}
+async function syncCloud(){
+ if(!device)return false;
+ if(syncFlight)return syncFlight;
+ const key=device;
+ syncFlight=(async()=>{
+  const batch=JSON.parse(JSON.stringify(changes));
+  try{
+   const data=await museAPI('sync',{patch:batch},key);
+   if(device!==key)return false;
+   for(const [id,row] of Object.entries(batch)){
+    for(const k of Object.keys(row))if(changes[id]?.[k]?.at===row[k].at)delete changes[id][k];
+    if(!Object.keys(changes[id]||{}).length)delete changes[id]
+   }
+   put('changes-v1',changes);applyRecords(data.records);incoming=data.records;
+   availability=data.media;senderOnline=data.ready;
+   syncStatus('已同步 · '+(data.ready?'Charlie 在线':'Charlie 暂离线'));
+   const badge=$('syncBadge');if(badge)badge.textContent=syncmsg;
+   if(!$('modal').open&&!$('overlay').open)render();
+   if(active&&$('insideSave'))$('insideSave').classList.toggle('on',liked(active));
+   if(Object.keys(changes).length)setTimeout(()=>syncCloud(),200);
+   return true
+  }catch(e){if(device===key)syncStatus(String(e.message).includes('授权')?e.message:'暂时离线 · 记录留在本机');return false}
+ })();
+ try{return await syncFlight}finally{syncFlight=null}
+}
+function deviceBox(){
+ return '<section class="musePair"><b>设备同步与高清直连</b><p class="dim" id="syncBadge">'+esc(syncmsg)+'</p>'+
+ (device?'<div class="lineup"><button class="primary" onclick="refreshDevice()">立即同步</button><button class="btn" onclick="unlinkDevice()">断开此设备</button></div>':
+ '<p class="dim">在自己的电脑上打开 Muse 配对工具，输入下方设备编号。确认后回到这里点「完成配对」。仅同步公开条目的收藏、稍后看、历史和进度。</p><p id="deviceNumber" class="finger" aria-live="polite">待生成设备编号</p><div class="lineup"><button class="btn" onclick="showNumber()">显示设备编号</button><button class="primary" onclick="connectDevice(this)">完成配对</button></div>')+
+ '<p class="dim">视频由 Charlie 直传。设备会交换网络地址，使用移动数据时请留意流量。笔记与私人导入内容保存在本机。</p></section>'
+}
+let pairingKey='';
+async function showNumber(){
+ if(!pairingKey)pairingKey=toHex(crypto.getRandomValues(new Uint8Array(32)));
+ const digest=toHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pairingKey)));
+ if($('deviceNumber'))$('deviceNumber').textContent=digest.slice(0,20).toUpperCase().match(/.{4}/g).join(' ')
+}
+function pairPanel(){sheet('设备同步',deviceBox(),true,true);if(!device)showNumber()}
+async function connectDevice(btn){
+ if(!pairingKey){await showNumber();return notice('请先在电脑上确认设备编号')}
+ btn.disabled=true;
+ try{
+  const {key}=await museAPI('pair',{},pairingKey);
+  pairingKey='';
+  if(!put('device-v1',key))throw Error('请允许浏览器保存设备授权');
+  device=key;
+  for(const id of publicIds)if(state[id])markChanges(id,state[id],true);
+  put('changes-v1',changes);
+  await syncCloud();
+  if($('overlay').open){$('overlay').close();$('overlay').replaceChildren()}
+  if(!active&&$('modal').open)settings();
+  if(active&&!$('av')&&by[active]?.bv){const id=active;memoSave();reader(id);if(availability[by[id].bv])startStream(id)}
+  notice('配对成功 · '+syncmsg)
+ }catch(e){notice(e.message||'配对失败，请重试')}finally{btn.disabled=false}
+}
+async function refreshDevice(){
+ await syncCloud();if($('syncBadge'))$('syncBadge').textContent=syncmsg;notice(syncmsg)
+}
+async function unlinkDevice(){
+ if(!await syncCloud()&&Object.keys(changes).length)return notice('还有未同步记录，请联网后重试');
+ try{await museAPI('disconnect')}catch(e){if(!String(e.message).includes('授权已失效'))return notice('未能解除授权，请联网后重试')}
+ stopStream();device='';put('device-v1','');senderOnline=false;availability={};
+ syncStatus('公开版 · 记录仅存本机');
+ if($('overlay').open)$('overlay').close();
+ if(!active&&$('modal').open)settings();
+ notice('此设备已断开，本机记录已保留')
+}
+function directBar(x){
+ if(!x.bv||!publicIds.has(x.id))return '';
+ const text=availability[x.bv]?'高清直连 · '+availability[x.bv]+'p':'连接 Charlie';
+ return '<div class="directBar"><button class="primary" id="directStart" type="button" onclick="'+(device?'startStream(active)':'pairPanel()')+'">'+(device?text:'配对设备 · 高清直连')+'</button><span id="directMsg" role="status"></span></div>'
+}
+function stopStream(){
+ rtcSerial++;
+ const s=session;if(!s)return;
+ session=null;
+ for(const r of s.jobs.values())r.fail();
+ if(s.key)navigator.serviceWorker.controller?.postMessage({type:'muse-stream',key:s.key,size:0});
+ s.pc.close()
+}
+function rtcRead(e){
+ const s=session,m=e.data,port=e.ports[0];
+ if(!port||m?.type!=='muse-read'||!s||m.key!==s.key||e.source!==navigator.serviceWorker.controller)return;
+ const {offset,length}=m;
+ if(!Number.isSafeInteger(length)||length<1||length>1048576||!Number.isSafeInteger(offset)||offset<0||offset+length>s.size)return;
+ const id=++s.counter;
+ const fail=()=>{clearTimeout(timer);s.jobs.delete(id);port.postMessage(null);port.close()};
+ const timer=setTimeout(fail,20000);
+ const finish=buf=>{clearTimeout(timer);s.jobs.delete(id);port.postMessage(buf,[buf]);port.close()};
+ s.jobs.set(id,{pos:0,bytes:new Uint8Array(length),finish,fail});
+ try{s.channel.send(JSON.stringify([id,offset,length]))}catch{fail()}
+}
+function registerStream(s){
+ return new Promise((resolve,reject)=>{
+  const c=new MessageChannel(),t=setTimeout(()=>reject(Error('请刷新页面后重试')),3500);
+  c.port1.onmessage=()=>{clearTimeout(t);c.port1.close();resolve()};
+  navigator.serviceWorker.controller.postMessage({type:'muse-stream',key:s.key,size:s.size},[c.port2])
+ })
+}
+async function startStream(id){
+ if(!device)return pairPanel();
+ if(!id||!publicIds.has(id)||active!==id)return;
+ stopStream();
+ const serial=rtcSerial,bv=by[id].bv;
+ const msg=t=>{if(serial===rtcSerial&&active===id&&$('directMsg'))$('directMsg').textContent=t};
+ const current=()=>serial===rtcSerial&&active===id&&device;
+ try{
+  msg('正在核对缓存…');
+  if(!availability[bv]&&!await syncCloud())throw Error(syncmsg);
+  if(!current())return;
+  if(!senderOnline)throw Error('Charlie 暂时离线');
+  if(!availability[bv])throw Error('这条视频暂无匹配的高清缓存');
+  if(!window.RTCPeerConnection||!navigator.serviceWorker?.controller)throw Error('请用支持 WebRTC 的浏览器刷新重试');
+  const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.cloudflare.com:3478'}]});
+  const channel=pc.createDataChannel('muse-v1');channel.binaryType='arraybuffer';
+  const s=session={pc,channel,id,key:toHex(crypto.getRandomValues(new Uint8Array(16))),counter:0,jobs:new Map()};
+  let ready;
+  const opened=new Promise(resolve=>{ready=resolve});
+  channel.onmessage=e=>{
+   if(session!==s)return;
+   if(typeof e.data==='string'){
+    const info=JSON.parse(e.data);
+    if(Number.isSafeInteger(info.size)&&info.size>0&&info.size<=2147483648){s.size=info.size;ready(true)}
+    return
+   }
+   if(e.data.byteLength<8)return;
+   const view=new DataView(e.data),job=s.jobs.get(view.getUint32(0));if(!job)return;
+   const part=new Uint8Array(e.data,8);
+   if(view.getUint32(4)!==job.pos||job.pos+part.length>job.bytes.length)return job.fail();
+   job.bytes.set(part,job.pos);job.pos+=part.length;
+   if(job.bytes.length===job.pos)job.finish(job.bytes.buffer)
+  };
+  channel.onclose=()=>{if(s===session){ready(false);msg('连接已关闭，请重新直连')}};
+  msg('正在与 Charlie 建立加密连接…');
+  await pc.setLocalDescription(await pc.createOffer());
+  for(let n=0;n<42&&pc.iceGatheringState!=='complete'&&current();n++)await sleepMs(100);
+  if(!current())return;
+  const call=await museAPI('offer',{bv,sdp:pc.localDescription.sdp});
+  let answer;
+  for(let n=0;n<26&&current();n++){
+   await sleepMs(900);
+   if(!current())return;
+   const data=await museAPI('result',call);
+   if(data.expired)break;
+   if(data.sdp){answer=data.sdp;break}
+  }
+  if(!current())return;
+  if(!answer)throw Error('Charlie 响应超时');
+  await pc.setRemoteDescription({type:'answer',sdp:answer});
+  if(!await Promise.race([opened,sleepMs(18000).then(()=>false)]))throw Error('当前网络无法直连，可选内嵌播放');
+  if(!current())return;
+  await registerStream(s);
+  if(!current())return;
+  memoSave();s.url=new URL('./_rtc/'+s.key,location.href).href;
+  reader(id);
+  const el=$('av');
+  el.onloadeddata=()=>msg('Charlie · '+el.videoWidth+' × '+el.videoHeight);
+  el.onerror=()=>msg('直连读取中断，请重试');
+  msg('正在读取视频…');
+  el.play().catch(()=>msg('连接成功，请点播放'))
+ }catch(e){if(current()){msg(e.message||'直连失败');stopStream()}}
+}
+function backToSources(){
+ checkpoint();stopStream();reader(active)
+}
+function bootMuse(){
+ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',rtcRead);
+ if(device)syncCloud();
+ setInterval(()=>{if(device&&!document.hidden)syncCloud()},30000);
+ window.addEventListener('online',()=>syncCloud());
+ document.addEventListener('visibilitychange',()=>{if(device)syncCloud()});
+ window.addEventListener('pagehide',()=>{stopStream();if(device)syncCloud()})
 }
 
 function parseWatch(fragment){
@@ -631,6 +861,7 @@ $('modal').addEventListener('cancel',e=>{
  if($('player')?.classList.contains('theater')){e.preventDefault();shrinkVideo()}
 });
 function playMedia(manual=true,override=null){
+ if(session)stopStream();
  const x=by[active],el=$('player');if(!x||!el)return;
  const field=$('minutes');
  let sec=override??Number(el.dataset.startAt??rec(active).sec??0);
@@ -651,10 +882,10 @@ function cal(){const x=by[active],dt=n=>new Date(n).toISOString().replace(/[-:]/
  download('Muse-'+x.id+'.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Muse//Lectures//CN','BEGIN:VEVENT','UID:'+x.id+'@muse.local','DTSTAMP:'+dt(Date.now()),'DTSTART:'+dt(start),'SUMMARY:'+clean(x.title),'LOCATION:'+clean(x.where),'URL:'+clean(x.url),'DESCRIPTION:'+clean(x.src),'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT1H','DESCRIPTION:Muse','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n'),'text/calendar;charset=utf-8')}
 function settings(){
  const disabled=Object.keys(rec('_')).filter(k=>k.startsWith('mute:')&&pref(k));let server=hosted&&authed,st=statusInfo;
- sheet('设置与数据',`<h2>偏好与同步</h2><span class="tagnum">${esc(syncmsg)}</span> <span class="dim">${server?(st.ai?'DeepSeek 已配置':'未配置 DeepSeek'):'收藏、笔记和进度保存在本浏览器'}</span>
+ sheet('设置与数据',`<h2>偏好与同步</h2>${deviceBox()}<span class="tagnum">${esc(syncmsg)}</span> <span class="dim">${server?(st.ai?'DeepSeek 已配置':'未配置 DeepSeek'):'笔记和私人导入内容只存在本机'}</span>
  <div class="lineup">${btn(pref('dark')?'浅色模式':'深色模式',"update('_',{dark:!pref('dark')});apply();settings()")}${btn('导出记录','exportData()')}${btn('导入内容','importer()')}${server?btn('维护中心','openCare()','settings','primary')+btn('更新订阅','refreshFeeds(this)'):hosted?btn('连接','login()'):''}</div>
- ${server?`<p class="dim">${esc(st.last||'尚未更新订阅')} · ${esc(st.sources||0)} 个来源可用 · ${esc(st.quota||'')}</p><div class="lineup">${st.pairing?btn('连接手机或平板','showPair(this)','plus','primary'):''}${btn('查看信源','sources()')}${st.local?'':btn('退出此设备','logout()')}</div>`:'<p class="dim">GitHub Pages 公开版。换设备时可导出 JSON，再在另一台设备的「设置 → 导入内容」中读取。笔记和进度只保存在此浏览器。</p>'}
- <div class="lineup"><button class="btn" onclick="openFull()">打开完整版</button><button class="btn" onclick="chat()">查找内容</button></div><h4>每日偏好</h4><p class="dim">Muse 1.5 · 从 87 条精选内容中按日期、分类偏好和观看反馈排序。这里没有连接私人服务器。</p><p class="dim">数字为每日各方向的目标篇数。0 表示不在今日推荐。内容不足时从已开启的方向补充，保留约 50 条。</p>
+ ${server?`<p class="dim">${esc(st.last||'尚未更新订阅')} · ${esc(st.sources||0)} 个来源可用 · ${esc(st.quota||'')}</p><div class="lineup">${st.pairing?btn('连接手机或平板','showPair(this)','plus','primary'):''}${btn('查看信源','sources()')}${st.local?'':btn('退出此设备','logout()')}</div>`:'<p class="dim">配对后自动同步收藏、稍后看、历史和进度。</p>'}
+ <div class="lineup"><button class="btn" onclick="openFull()">打开完整版</button><button class="btn" onclick="chat()">查找内容</button></div><h4>每日偏好</h4><p class="dim">Muse 1.5 · 从 87 条精选内容中按日期、分类偏好和观看反馈排序。视频可从 Charlie 直接读取。</p><p class="dim">数字为每日各方向的目标篇数。0 表示不在今日推荐。内容不足时从已开启的方向补充，保留约 50 条。</p>
  ${topics.map((k,i)=>`<label class="row"><span>${k}</span><input type="range" aria-label="${k}" min="0" max="15" value="${+ (pref(k)??weights[k])}" oninput="this.nextElementSibling.value=this.value" onchange="update('_',{'${k}':+this.value});render()"><output style="min-width:22px">${+(pref(k)??weights[k])}</output></label>`).join('')}
  <div class="lineup">${btn('恢复初始配额',"update('_',weights);settings();render()")}</div>
  <h4>已屏蔽的来源</h4>${disabled.map((k,i)=>`<div class="row"><span>${esc(k.slice(5))}</span><button data-unmute="${i}">取消屏蔽</button></div>`).join('')||'<p class="dim">目前没有屏蔽任何来源。</p>'}`,true);
@@ -703,7 +934,7 @@ function checkpoint(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)checkpoint();else if(authed)flush(true)});
 window.addEventListener('pagehide',checkpoint);
-apply();combine();render();
+apply();combine();render();bootMuse();
 
 setInterval(()=>{
  if(document.hidden||$('modal').open||$('overlay').open)return;
